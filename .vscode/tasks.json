@@ -1,0 +1,33 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "Build STM32 Firmware",
+			"command": "make -j32",
+			"args": [],
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		},
+		{
+			"type": "shell",
+			"label": "Build and Download",
+			"command": "openocd",
+			"args": [
+				"-f",
+				"E:/Softwares/OpenOCD/openocd/scripts/interface/cmsis-dap.cfg",
+				"-f",
+				"E:/Softwares/OpenOCD/openocd/scripts/target/stm32g0x.cfg",
+				"-c",
+				"program build/STM32G070CBT6_FATFS.elf verify reset exit"
+			],
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build",
+			"dependsOn": "Build STM32 Firmware"
+		}
+	]
+}
